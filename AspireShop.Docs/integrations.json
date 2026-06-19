@@ -1,0 +1,49 @@
+{
+  "$comment": "Committed fallback for the Integrations docs section (AspireShop.Docs.Integrations). When the docs run from the source tree or inside the AppHost, the package set and versions are discovered live from the sibling project files and 'description'/'projectUrl'/download counts are refreshed live from NuGet. This file is the offline/static-build fallback and the source of the authored 'resources' mapping + 'summary'. Regenerate the package set/versions after changing project references; keep 'resources' in step with the AppHost graph.",
+  "integrations": [
+    {
+      "packageId": "Aspire.Hosting.PostgreSQL",
+      "kind": "hosting",
+      "version": "13.4.4",
+      "usedBy": ["AspireShop.AppHost"],
+      "resources": ["postgres", "catalogdb"],
+      "summary": "Models a PostgreSQL server and its databases as container resources in the app graph.",
+      "description": "A .NET Aspire hosting integration for PostgreSQL. Adds a PostgreSQL server (optionally with pgAdmin) to the app model and exposes its databases as resources other projects can reference.",
+      "projectUrl": "https://github.com/dotnet/aspire",
+      "license": "MIT"
+    },
+    {
+      "packageId": "Aspire.Hosting.Redis",
+      "kind": "hosting",
+      "version": "13.4.4",
+      "usedBy": ["AspireShop.AppHost"],
+      "resources": ["basketcache"],
+      "summary": "Models a Redis server as a container resource in the app graph.",
+      "description": "A .NET Aspire hosting integration for Redis. Adds a Redis container (optionally with Redis Commander) to the app model for other projects to reference as a cache or message store.",
+      "projectUrl": "https://github.com/dotnet/aspire",
+      "license": "MIT"
+    },
+    {
+      "packageId": "Aspire.Npgsql.EntityFrameworkCore.PostgreSQL",
+      "kind": "client",
+      "version": "13.4.4",
+      "usedBy": ["AspireShop.CatalogDb", "AspireShop.CatalogDbManager"],
+      "resources": ["catalogdb"],
+      "summary": "Registers an Npgsql EF Core DbContext for the catalog database, with health checks, logging, and telemetry.",
+      "description": "A .NET Aspire client integration that registers a Npgsql Entity Framework Core DbContext wired to a referenced PostgreSQL database, adding connection pooling, health checks, logging, and OpenTelemetry instrumentation.",
+      "projectUrl": "https://github.com/dotnet/aspire",
+      "license": "MIT"
+    },
+    {
+      "packageId": "Aspire.StackExchange.Redis",
+      "kind": "client",
+      "version": "13.4.4",
+      "usedBy": ["AspireShop.BasketService"],
+      "resources": ["basketcache"],
+      "summary": "Registers a StackExchange.Redis connection multiplexer for the basket cache, with health checks and telemetry.",
+      "description": "A .NET Aspire client integration that registers a StackExchange.Redis IConnectionMultiplexer for a referenced Redis resource, adding health checks, logging, and OpenTelemetry instrumentation.",
+      "projectUrl": "https://github.com/dotnet/aspire",
+      "license": "MIT"
+    }
+  ]
+}

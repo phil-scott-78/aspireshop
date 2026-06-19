@@ -1,0 +1,7 @@
+{
+  "//": "Pinned to a .NET 11 SDK: the docs project references the Pennington engine by project path, and Pennington multi-targets net10.0;net11.0, so restore evaluates its net11.0 TFM. The shop projects themselves target net10.0. If Pennington is consumed from NuGet instead, this pin can be relaxed to a .NET 10 SDK.",
+  "sdk": {
+    "version": "11.0.100-preview.4.26230.115",
+    "rollForward": "latestFeature"
+  }
+}

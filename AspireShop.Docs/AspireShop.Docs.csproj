@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      Pennington engine via project reference into the Pennington source repo (b:\penn),
+      both repos live side-by-side under B:\. This is the "prototype here, extract later"
+      setup: the integration libs in this repo are written against this engine and graduate
+      into Pennington.* NuGet packages later. Swap this for a PackageReference once published.
+    -->
+    <ProjectReference Include="..\..\penn\src\Pennington.DocSite\Pennington.DocSite.csproj" />
+    <ProjectReference Include="..\AspireShop.ServiceDefaults\AspireShop.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\AspireShop.Docs.OpenApi\AspireShop.Docs.OpenApi.csproj" />
+    <ProjectReference Include="..\AspireShop.Docs.Aspire\AspireShop.Docs.Aspire.csproj" />
+    <ProjectReference Include="..\AspireShop.Docs.Integrations\AspireShop.Docs.Integrations.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Watch Include="Content\**\*.*" />
+    <!-- Ship the hand-authored content and the committed data sources with the published app so the
+         site works as a deployed container (Pennington reads Content/ from the content root). The
+         API reference, architecture/configuration, and integrations sections are served at runtime
+         from these data sources (openapi/, aspire-manifest.json, integrations.json) by the
+         integration libraries — no files are generated. -->
+    <Content Update="Content\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <Content Update="openapi\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <Content Update="aspire-manifest.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Update="integrations.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

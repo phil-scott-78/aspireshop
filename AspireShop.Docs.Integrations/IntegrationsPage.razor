@@ -1,0 +1,43 @@
+@page "/reference/integrations/{slug?}"
+@inject IntegrationCatalogContentService Integrations
+@inject IContentRenderer Renderer
+@inject IHttpContextAccessor HttpContextAccessor
+
+@* The generated integrations section: the index (no slug) or one integration per slug. A single
+   optional-parameter route owns every page, so the framework's parameterless @page discovery
+   leaves these routes to IntegrationCatalogContentService. Rendered through the DocSite MainLayout,
+   so it inherits the sidebar, search, theme, and the on-page outline like any authored page. *@
+@if (_content is not null)
+{
+    <PageTitle>@_content.Title</PageTitle>
+    <HeadContent>
+        <meta name="description" content="@_content.Description" />
+    </HeadContent>
+
+    <h1 class="font-display text-3xl font-bold tracking-tight text-base-900 dark:text-base-50">@_content.Title</h1>
+    <div class="prose dark:prose-invert prose-headings:font-display max-w-none mt-6">
+        @((MarkupString)_content.Html)
+    </div>
+}
+
+@code {
+    [Parameter] public string? Slug { get; set; }
+
+    private IntegrationCatalogContentService.PageContent? _content;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var model = await Integrations.GetModelAsync();
+        if (model is not null)
+        {
+            _content = string.IsNullOrEmpty(Slug)
+                ? await Integrations.RenderIndexAsync(Renderer, model)
+                : await Integrations.RenderDetailAsync(Renderer, model, Slug);
+        }
+
+        if (_content is null)
+        {
+            HttpContextAccessor.HttpContext?.MarkNotFound();
+        }
+    }
+}

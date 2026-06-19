@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <!--
+    Pennington integration: surfaces an ASP.NET Core OpenAPI document as a live API-reference
+    section of the docs site. It implements IContentService (route discovery, sidebar nav, and
+    xref targets) and ships the Razor pages that render each operation through the DocSite layout
+    at request time. No Markdown files are written — the catalog service's spec is read once and
+    cached. Shaped to graduate into a "Pennington.OpenApi" package.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\..\penn\src\Pennington\Pennington.csproj" />
+  </ItemGroup>
+
+</Project>

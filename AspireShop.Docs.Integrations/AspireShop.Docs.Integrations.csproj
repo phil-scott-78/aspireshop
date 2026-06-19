@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <!--
+    Pennington integration: surfaces the Aspire integrations (the Aspire.Hosting.* and Aspire.*
+    client packages) this app is composed from as a live "Integrations" section of the docs site.
+    It implements IContentService (route discovery, sidebar nav, and xref targets) and ships the
+    Razor page that renders each integration through the DocSite layout at request time. No Markdown
+    files are written — the package set is discovered from the sibling project files and enriched
+    live from NuGet, with a committed fixture fallback. Shaped to graduate into a
+    "Pennington.Aspire"-adjacent package alongside the architecture integration.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\..\penn\src\Pennington\Pennington.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <!--
+    Pennington integration: surfaces an Aspire manifest (the app model / resource graph) as a live
+    architecture section of the docs site — a Mermaid topology diagram plus a page per resource. It
+    implements IContentService (route discovery, sidebar nav, and xref targets) and ships the Razor
+    pages that render through the DocSite layout at request time. No Markdown files are written —
+    the manifest is read once and cached. Shaped to graduate into a "Pennington.Aspire" package.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\..\penn\src\Pennington\Pennington.csproj" />
+    <!-- Beck: the architecture diagram is authored from the Aspire model via Beck's
+         DiagramBuilder (Beck.Authoring), and the prebuilt client ships as a static web
+         asset that flows transitively to the web host (AspireShop.Docs). -->
+    <PackageReference Include="Beck" Version="0.1.0" />
+  </ItemGroup>
+
+</Project>
